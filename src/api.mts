@@ -44,7 +44,7 @@ export async function fetchJson(url: URL): Promise<unknown> {
   const response = await fetch(url);
   if (!response.ok) {
     // Адрес без параметров: ключ (appid) не должен попасть в текст ошибки.
-    throw new Error(`Ошибка HTTP ${response.status}: ${url.origin}${url.pathname}`);
+     throw new HttpError(response.status, url.origin + url.pathname);
   }
   const data: unknown = await response.json();
   return data;
